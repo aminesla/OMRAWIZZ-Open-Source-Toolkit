@@ -1,21 +1,31 @@
 # npm release preparation (not yet published)
 
-Candidate name: @omrawizz/umrah-toolkit, first version 0.1.0. The name and scope ownership are not yet confirmed. The package is intentionally marked private to prevent accidental publication. No runtime dependencies, registry credentials or publish workflow are included.
+Candidate: `@omrawizz/umrah-toolkit@0.1.0`. Registry availability and scope ownership must be confirmed by the maintainer. Keep `private: true` in the repository: the release helper removes it only from a disposable, allowlisted copy. No credentials or publishing workflow are required in GitHub.
 
-## Before first publication
+## First release (existing public toolkit Codespace)
 
-1. Sign into npmjs.com with your own account; enable two-factor authentication. Create or verify the omrawizz scope belongs to you (npm user or organization). Check the exact name and ownership with npm view @omrawizz/umrah-toolkit and npm whoami. A missing package does not establish namespace ownership.
-2. Review the package allowlist. Run npm test and npm run check:package; this creates a local archive and tests it offline, with no upload. Review npm pack --dry-run output.
-3. After owner approval and scope verification, remove private:true in a reviewed commit. From that exact commit, run npm publish --access public interactively with 2FA. Never share passwords, OTPs or npm tokens in chat or commits.
-4. Confirm npm view @omrawizz/umrah-toolkit version and install the published version in a clean test project.
-5. For future releases, configure npm Trusted Publishing for the exact repository and an explicitly reviewed workflow; use OIDC and provenance, preferably staged publishing with maintainer approval. Do not add long-lived publishing tokens.
+1. Open the existing Codespace for this public repository. Check `git status --short`; do not discard local changes. On main, synchronize with `git pull --ff-only`. Review the exact commit and ensure the corresponding GitHub Actions test run has passed.
+2. Check `node --version` and `npm --version`. Staging requires Node >=22.14 and npm >=11.15, using mutually compatible versions. If Node is compatible but npm is too old, install a compatible npm CLI (for example `npm install --global npm@11.15.0`).
+3. Run `node qa/first-release.mjs` for an offline release dry run. It runs unit and packaging checks and confirms the exact allowlist. Review the archive manifest. CI also runs browser and TypeScript tests.
+4. On npmjs.com, verify ownership of the `omrawizz` user scope and that 2FA is enabled. Run `npm view @omrawizz/umrah-toolkit versions --json --registry=https://registry.npmjs.org/`. An E404 alone does not prove ownership or availability; a network or permission error is not an E404. If a package or staged placeholder exists, inspect it before proceeding; do not overwrite or reject another release.
+5. Run `node qa/first-release.mjs --stage`. The helper verifies the npm username is `omrawizz` (opening web login if necessary), checks the exact file manifest, and stages the package without publishing 0.1.0. Never paste tokens, passwords or security codes into chat or commit them.
+6. On npmjs.com, open Staged Packages and review the package name, version and contents. Approve with 2FA only if everything matches. For a new package, staging can expose a `0.0.0-stage` placeholder; it is not the release.
+7. After approval, independently verify the public version and install it in a new temporary project:
 
-References: https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/ and https://docs.npmjs.com/trusted-publishers/
+   ```sh
+   npm view @omrawizz/umrah-toolkit@0.1.0 version dist.integrity --registry=https://registry.npmjs.org/
+   tmp="$(mktemp -d)"
+   cd "$tmp"
+   npm init -y
+   npm install --ignore-scripts --registry=https://registry.npmjs.org/ @omrawizz/umrah-toolkit@0.1.0
+   node --input-type=module -e "import {countNights} from '@omrawizz/umrah-toolkit'; if(countNights('2027-01-01','2027-01-03')!==2) process.exit(1); console.log('Registry smoke test passed')"
+   ```
 
-## Release checks
+8. Only after registry verification, update the README and release notes, and create the GitHub release for the tested source commit. For subsequent versions, consider npm Trusted Publishing with a reviewed OIDC workflow and provenance; prefer staging and maintainer approval, without long-lived publishing tokens.
 
-The package includes TypeScript declarations and a restricted file list. CI checks the archive, local installation, type signatures and browser behavior. Keep private:true until scope ownership is established. A first registry release must be approved by the owner; do not publish credentials or use the commercial site's infrastructure.
+## Official references
 
-## Mobile-friendly first release (Codespaces)
-
-In the public toolkit Codespace on main, run `git pull --ff-only && node qa/first-release.mjs --stage`. The helper checks the library and package, verifies a strict list of public files, and prepares a disposable publishable copy while retaining private:true in Git. It verifies the authenticated npm username is omrawizz and opens npm web login if necessary. Use Node >=22.14 and npm >=11.15. The helper stages the release; it does not approve it. Sign in to npmjs.com, review Staged Packages and approve with 2FA. The first stage may create a public 0.0.0-stage placeholder. No token, secret, or password belongs in GitHub or chat. Without --stage, the helper only performs an offline package dry run. See https://docs.npmjs.com/staged-publishing/.
+- https://docs.npmjs.com/staged-publishing/
+- https://docs.npmjs.com/cli/v11/commands/npm-stage/
+- https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/
+- https://docs.npmjs.com/trusted-publishers/
