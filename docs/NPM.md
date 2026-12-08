@@ -1,0 +1,13 @@
+# npm release preparation (not yet published)
+
+Candidate name: @omrawizz/umrah-toolkit, first version 0.1.0. The name and scope ownership are not yet confirmed. The package is intentionally marked private to prevent accidental publication. No runtime dependencies, registry credentials or publish workflow are included.
+
+## Before first publication
+
+1. Sign into npmjs.com with your own account; enable two-factor authentication. Create or verify the omrawizz scope belongs to you (npm user or organization). Check the exact name and ownership with npm view @omrawizz/umrah-toolkit and npm whoami. A missing package does not establish namespace ownership.
+2. Review the package allowlist. Run npm test and npm run check:package; this creates a local archive and tests it offline, with no upload. Review npm pack --dry-run output.
+3. After owner approval and scope verification, remove private:true in a reviewed commit. From that exact commit, run npm publish --access public interactively with 2FA. Never share passwords, OTPs or npm tokens in chat or commits.
+4. Confirm npm view @omrawizz/umrah-toolkit version and install the published version in a clean test project.
+5. For future releases, configure npm Trusted Publishing for the exact repository and an explicitly reviewed workflow; use OIDC and provenance, preferably staged publishing with maintainer approval. Do not add long-lived publishing tokens.
+
+References: https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/ and https://docs.npmjs.com/trusted-publishers/

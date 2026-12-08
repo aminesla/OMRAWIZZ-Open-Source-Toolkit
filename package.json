@@ -4,10 +4,43 @@
   "description": "Offline, dependency-free planning utilities for pilgrimage travel budgets, dates and distances.",
   "type": "module",
   "exports": "./src/index.js",
-  "files": ["src", "docs", "examples", "LICENSE", "README.md"],
-  "scripts": {"test": "node --test", "example": "node examples/plan.js"},
-  "engines": {"node": ">=22"},
+  "files": [
+    "src",
+    "docs",
+    "examples",
+    "LICENSE",
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "example": "node examples/plan.js",
+    "check:package": "node qa/package.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "license": "MIT",
-  "keywords": ["umrah", "travel", "budget", "itinerary", "offline", "pilgrimage"],
-  "private": true
+  "keywords": [
+    "umrah",
+    "travel",
+    "budget",
+    "itinerary",
+    "offline",
+    "pilgrimage"
+  ],
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aminesla/OMRAWIZZ-Open-Source-Toolkit.git"
+  },
+  "homepage": "https://github.com/aminesla/OMRAWIZZ-Open-Source-Toolkit#readme",
+  "bugs": {
+    "url": "https://github.com/aminesla/OMRAWIZZ-Open-Source-Toolkit/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }
