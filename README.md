@@ -4,6 +4,10 @@ Offline JavaScript utilities for pilgrimage travel planning. Independent from an
 
 [Français](docs/FR.md) · [العربية](docs/AR.md)
 
+## Free browser demo
+
+Four calculators with French, Arabic (RTL) and English support. No signup, analytics, external scripts or booking. [Pages deployment and local preview](docs/PAGES.md). The expected public URL after activation is https://aminesla.github.io/OMRAWIZZ-Open-Source-Toolkit/.
+
 ## Getting started
 
 Node.js 22 or newer. From the repository directory:

@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {minor,budget,distance,stays,offers} from '../web/model.js';
+import {strings} from '../web/i18n.js';
+test('decimal currency input parses exactly',()=>{assert.equal(minor('12,34'),1234);assert.equal(minor('0.01'),1);for(const x of ['','-2','1e3','1.001','99999999999999999999'])assert.throws(()=>minor(x));});
+test('web budget uses per-person and shared costs',()=>{assert.equal(budget({travelers:'2',currency:'EUR',flight:'200',visa:'100',personal:'0',hotel:'150',transport:'25'}).total,77500);});
+test('unsupported currencies and blank numbers rejected',()=>{assert.throws(()=>budget({travelers:'2',currency:'JPY'}));assert.throws(()=>distance({lat1:'',lon1:'0',lat2:'0',lon2:'1'}));});
+test('web distance uses numeric coordinates',()=>assert.ok(Math.abs(distance({lat1:'0',lon1:'0',lat2:'0',lon2:'1'})-111.195)<0.001));
+test('optional second stay and gaps',()=>{const v={in1:'2027-01-01',out1:'2027-01-11',in2:'',out2:''};assert.equal(stays(v).lodgingNights,10);assert.throws(()=>stays({...v,in2:'2027-01-12'}));assert.equal(stays({...v,in2:'2027-01-12',out2:'2027-01-15'}).gapNights,1);});
+test('two or three offers sort by total',()=>{const v={travelers:'2',currency:'EUR',a:'800',b:'700',c:''};assert.deepEqual(offers(v).map(x=>x.id),['B','A']);assert.deepEqual(offers({...v,c:'650'}).map(x=>x.id),['C','B','A']);});
+test('all translations have the same nonempty keys',()=>{const keys=Object.keys(strings.fr).sort();for(const v of Object.values(strings)){assert.deepEqual(Object.keys(v).sort(),keys);assert.ok(Object.values(v).every(x=>typeof x==='string'&&x.trim()));}});
+test('page uses local assets and restrictive CSP',async()=>{const h=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.match(h,/script-src 'self'/);assert.match(h,/form-action 'none'/);assert.match(h,/src="\.\/web\/app.js"/);assert.match(h,/href="\.\/web\/style.css"/);});
