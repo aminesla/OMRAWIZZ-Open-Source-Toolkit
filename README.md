@@ -6,9 +6,11 @@ Offline JavaScript utilities for pilgrimage travel planning. Independent from an
 
 ## Free browser demo
 
-Four calculators with French, Arabic (RTL) and English support. No signup, analytics, external scripts or booking. [Pages deployment and local preview](docs/PAGES.md). The expected public URL after activation is https://aminesla.github.io/OMRAWIZZ-Open-Source-Toolkit/.
+Four calculators with French, Arabic (RTL) and English support. No signup, analytics, external scripts or booking. [Pages deployment and local preview](docs/PAGES.md). [Try the live demo](https://aminesla.github.io/OMRAWIZZ-Open-Source-Toolkit/).
 
 ## Getting started
+
+TypeScript declarations are included; no runtime dependencies. The npm release is in preparation: until it is published, clone this repository to try it. See [release checklist](docs/NPM.md).
 
 Node.js 22 or newer. From the repository directory:
 
@@ -38,5 +40,7 @@ console.log(budget.total); // 55000 minor units = EUR 550 (synthetic example)
 The caller supplies the currency's minor-unit convention and all prices. Currency codes are syntax-checked, not validated against a live registry. No exchange-rate conversions. Always independently verify offer inclusions, dates, current prices, walking routes, official travel and religious requirements. These functions provide calculations only; no travel sales or religious guidance. All examples are fictitious. The library works as a local module; no npm package has been published.
 
 ## Contribute
+
+Start with [open issues](https://github.com/aminesla/OMRAWIZZ-Open-Source-Toolkit/issues). Feedback, accessibility testing, translations and reproducible bug reports are welcome. [Community participation guide](docs/COMMUNITY.md).
 
 See [CONTRIBUTING](CONTRIBUTING.md), [security guidance](SECURITY.md) and [roadmap](docs/ROADMAP.md). Use synthetic data only; do not submit credentials or traveler details. MIT license covers this repository's code, not commercial OMRAWIZZ systems, names or logos.

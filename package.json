@@ -3,7 +3,13 @@
   "version": "0.1.0",
   "description": "Offline, dependency-free planning utilities for pilgrimage travel budgets, dates and distances.",
   "type": "module",
-  "exports": "./src/index.js",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    }
+  },
   "files": [
     "src",
     "docs",
@@ -28,19 +34,23 @@
     "budget",
     "itinerary",
     "offline",
-    "pilgrimage"
+    "pilgrimage",
+    "hajj",
+    "typescript",
+    "travel-planning"
   ],
   "private": true,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/aminesla/OMRAWIZZ-Open-Source-Toolkit.git"
   },
-  "homepage": "https://github.com/aminesla/OMRAWIZZ-Open-Source-Toolkit#readme",
+  "homepage": "https://aminesla.github.io/OMRAWIZZ-Open-Source-Toolkit/",
   "bugs": {
     "url": "https://github.com/aminesla/OMRAWIZZ-Open-Source-Toolkit/issues"
   },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
-  }
+  },
+  "types": "./src/index.d.ts"
 }

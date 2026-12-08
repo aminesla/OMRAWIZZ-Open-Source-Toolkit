@@ -11,3 +11,7 @@ Candidate name: @omrawizz/umrah-toolkit, first version 0.1.0. The name and scope
 5. For future releases, configure npm Trusted Publishing for the exact repository and an explicitly reviewed workflow; use OIDC and provenance, preferably staged publishing with maintainer approval. Do not add long-lived publishing tokens.
 
 References: https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/ and https://docs.npmjs.com/trusted-publishers/
+
+## Release checks
+
+The package includes TypeScript declarations and a restricted file list. CI checks the archive, local installation, type signatures and browser behavior. Keep private:true until scope ownership is established. A first registry release must be approved by the owner; do not publish credentials or use the commercial site's infrastructure.
