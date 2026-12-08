@@ -26,6 +26,7 @@ jobs:
         with:
           node-version: 24
       - run: npm run check:package
+      - run: node qa/first-release.mjs
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 12
