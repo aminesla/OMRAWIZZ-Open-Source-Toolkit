@@ -1,0 +1,13 @@
+{
+  "name": "@omrawizz/umrah-toolkit",
+  "version": "0.1.0",
+  "description": "Offline, dependency-free planning utilities for pilgrimage travel budgets, dates and distances.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src", "docs", "examples", "LICENSE", "README.md"],
+  "scripts": {"test": "node --test", "example": "node examples/plan.js"},
+  "engines": {"node": ">=22"},
+  "license": "MIT",
+  "keywords": ["umrah", "travel", "budget", "itinerary", "offline", "pilgrimage"],
+  "private": true
+}
